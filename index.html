@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 旅宿業 ESG AI 行銷工具箱 | 互動 Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #10b981; /* Emerald 500 */
+            --primary-dark: #059669; /* Emerald 600 */
+            --bg-dark: #0f172a; /* Slate 900 */
+            --bg-card: #1e293b; /* Slate 800 */
+            --text-main: #f8fafc; /* Slate 50 */
+            --text-muted: #94a3b8; /* Slate 400 */
+            --border-color: #334155; /* Slate 700 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.05), transparent 25%);
+            color: var(--text-main);
+            font-family: 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 主容器：模擬平板/SaaS 介面 */
+        .app-container {
+            width: 100%;
+            max-width: 1024px; /* iPad 橫向寬度參考 */
+            min-height: 700px;
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-dark));
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 頂部 Header */
+        .app-header {
+            padding: 30px 40px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-title i {
+            font-size: 40px;
+            color: var(--primary);
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.4));
+        }
+
+        .brand-title h1 {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .team-badge {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* 內容區與側邊欄結構 */
+        .app-body {
+            display: flex;
+            flex: 1;
+        }
+
+        /* 左側 Tab 選單 */
+        .sidebar {
+            width: 250px;
+            border-right: 1px solid var(--border-color);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tab-btn i {
+            font-size: 22px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), transparent);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+
+        /* 右側主要內容區 */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            position: relative;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.4s ease;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        .tab-pane.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* 表單元件 */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            color: white;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 18px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 140px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .input-group {
+            flex: 1;
+        }
+
+        /* 預設按鈕 */
+        .preset-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: var(--border-color);
+            color: var(--text-main);
+            border-color: var(--text-muted);
+        }
+
+        /* 生成按鈕 */
+        .generate-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+            margin-top: auto;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(1px);
+        }
+
+        .generate-btn:disabled {
+            background: var(--border-color);
+            color: var(--text-muted);
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 輸出區域 */
+        .output-area {
+            margin-top: 30px;
+            background: rgba(16, 185, 129, 0.05);
+            border: 2px dashed rgba(16, 185, 129, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .output-area.active {
+            display: flex;
+        }
+
+        .output-title {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 900;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .output-text {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--text-main);
+            white-space: pre-wrap;
+        }
+
+        /* 載入動畫 */
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-left-color: #ffffff;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand-title">
+                <i class="fa-solid fa-toolbox"></i>
+                <div>
+                    <h1>✨ AI 綠色行銷與公關工具箱</h1>
+                    <div class="brand-subtitle">Gemini 驅動 | 減塑不減質實務應用 Demo</div>
+                </div>
+            </div>
+            <div class="team-badge">
+                <i class="fa-solid fa-graduation-cap"></i> 北商大企管專題團隊
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <button class="tab-btn active" onclick="switchTab('pr')">
+                    <i class="fa-solid fa-comments"></i> 尊榮客訴處理
+                </button>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                
+                <!-- Tab 1: 客訴公關處理 -->
+                <div id="tab-pr" class="tab-pane active">
+                    <p class="section-desc">
+                        遇上「限塑政策」帶來的服務縮水客訴？輸入旅客的抱怨內容，讓 AI 自動運用「情感價值」框架，生成兼具尊榮感與永續理念的完美公關回覆。
+                    </p>
+
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-user-pen"></i> 旅客客訴/評價內容：</label>
+                        <div class="preset-container">
+                            <button class="preset-btn" onclick="setPreset('pr', '房價這麼貴，房間裡連牙刷牙膏都沒有，服務嚴重縮水，不會再來了！')">
+                                <i class="fa-solid fa-bolt"></i> 痛點 1：覺得被剝奪
+                            </button>
+                            <button class="preset-btn" onclick="setPreset('pr', '沒提供刮鬍刀很不方便，還要特地去櫃檯要，真的很麻煩。')">
+                                <i class="fa-solid fa-bolt"></i> 痛點 2：覺得麻煩
+                            </button>
+                        </div>
+                        <textarea id="complaintInput" class="form-control" placeholder="請貼上 Google 評論或顧客意見表內容..."></textarea>
+                    </div>
+
+                    <div class="output-area" id="outputAreaPr">
+                        <div class="output-title">
+                            <i class="fa-solid fa-check-double"></i> AI 建議公關回覆：
+                        </div>
+                        <div class="output-text" id="aiOutputTextPr"></div>
+                    </div>
+
+                    <button class="generate-btn" id="generatePrBtn" onclick="generatePRResponse()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span>生成尊榮公關回覆</span>
+                        <div class="loader" id="loaderPr"></div>
+                    </button>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 🚀 API 設定區 (競賽展示前務必填寫)
+        // ==========================================
+        // 請將下方字串替換為您在 Google AI Studio 申請的 API Key
+        const apiKey = "AIzaSyCkI4wRECcj20z64rdNV9LXgzQ-4IrSjJA"; 
+        
+        // 確保使用最新的 Gemini 1.5 穩定版端點
+        const modelEndpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+
+
+        // --- UI 頁籤切換邏輯 ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        // --- 預設文字填入邏輯 ---
+        function setPreset(type, text) {
+            if (type === 'pr') {
+                document.getElementById('complaintInput').value = text;
+            }
+        }
+
+        // --- 共用 API Fetch 邏輯 (含自動重試機制) ---
+        async function fetchWithRetry(url, options, retries = 5) {
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP 錯誤! 狀態碼: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (e) {
+                    console.warn(`第 ${i + 1} 次連線嘗試失敗: ${e.message}`);
+                    if (i === retries - 1) throw e;
+                    await new Promise(resolve => setTimeout(resolve, delays[i]));
+                }
+            }
+        }
+
+        // --- 功能一：生成公關客訴回覆 (PR) ---
+        async function generatePRResponse() {
+            const userInput = document.getElementById('complaintInput').value.trim();
+            const outputArea = document.getElementById('outputAreaPr');
+            const outputText = document.getElementById('aiOutputTextPr');
+            const generateBtn = document.getElementById('generatePrBtn');
+            const loader = document.getElementById('loaderPr');
+            const btnTextSpan = generateBtn.querySelector('span');
+            
+            // 檢查 API 金鑰是否已設定
+            if (apiKey === "YOUR_API_KEY_HERE" || !apiKey) {
+                outputText.innerHTML = "<span style='color: #f87171;'><i class='fa-solid fa-triangle-exclamation'></i> 系統提示：請先在程式碼中填入您的專屬 Gemini API Key！</span>";
+                outputArea.classList.add('active');
+                return;
+            }
+
+            if (!userInput) {
+                outputText.innerHTML = "<span style='color: #f87171;'>請先輸入旅客的評價或客訴內容！</span>";
+                outputArea.classList.add('active');
+                return;
+            }
+
+            // UI 狀態更新：載入中
+            generateBtn.disabled = true;
+            btnTextSpan.textContent = 'AI 策略生成中...';
+            loader.style.display = 'block';
+            outputArea.classList.remove('active');
+            outputText.innerHTML = '';
+
+            // 定義系統角色與任務 (Prompt Engineering)
+            const systemPrompt = `你是一位五星級頂級飯店的公關經理，深諳 ESG 永續發展與顧客心理學。
+你的任務是將顧客因為「飯店配合限塑政策不提供一次性備品」所產生的抱怨，轉化為一次具有「尊榮感」的正面服務體驗。
+請根據顧客的客訴內容，撰寫一段精緻、有禮貌的回覆（約 100-150 字內）。
+回覆必須包含：
+1. 同理顧客的不便與感受。
+2. 溫和地帶入「與顧客一起守護地球/減少塑膠」的共好理念。
+3. 提出「減塑不減質」的替代方案補償（例如：贈送綠宿幣點數、兌換大廳精品咖啡、或送上在地小農茶點）。
+語氣必須極度客氣、專業、且讓顧客感到備受尊榮。請使用繁體中文。`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `顧客的抱怨內容：${userInput}` }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: { temperature: 0.7 }
+            };
+
+            try {
+                const result = await fetchWithRetry(`${modelEndpoint}?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const generatedText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                outputText.textContent = generatedText || "無法生成回覆，請稍後再試。";
+            } catch (error) {
+                outputText.innerHTML = `<span style='color: #f87171;'><i class='fa-solid fa-bug'></i> 連線發生錯誤：${error.message}<br>請確認您的網路狀態與 API Key 是否有效。</span>`;
+            } finally {
+                // UI 狀態恢復
+                generateBtn.disabled = false;
+                btnTextSpan.textContent = '生成尊榮公關回覆';
+                loader.style.display = 'none';
+                outputArea.classList.add('active');
+                
+                // 平滑滾動到底部檢視結果
+                outputArea.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }
+        }
+    </script>
+</body>
+</html>
